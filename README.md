@@ -7,8 +7,132 @@ Berisi kode untuk tugas praktikum mata kuliah Teori Graf (Semester 3)
 | 1 | Kyla Rahma Maulida | 5025251132 |
 | 2 | Yesenia Valencia Wibowo | 5025251182 | 
 | 3 | Claresta Amelinda Hutauruk | 5025251184 | 
+ 
+# A. Largest Monotonically Increasing Subsequence (LIS)
 
-# A. 
+Program penyelesaian masalah Largest Monotonically Increasing Subsequence (LIS) menggunakan bahasa C++ dengan pendekatan Dynamic Programming pada graf DAG (Directed Acyclic Graph).
+
+Program ini mencari subsequence naik (strictly increasing) terpanjang dari sekumpulan angka, lalu menampilkan panjang dan isi subsequence-nya.
+
+File program: `Tugas_Praktikum1.cpp`
+
+## Fitur
+
+- Menu interaktif
+- Input angka sendiri (maksimal 100 angka)
+- Data contoh siap pakai
+- Menampilkan panjang LIS dan isi subsequence-nya
+- Validasi input, sehingga program tidak crash jika pengguna memasukkan huruf atau angka di luar rentang
+
+## Kaitan dengan Teori Graf
+
+Setiap angka dianggap sebagai **node**. Ada **edge** dari `angka[j]` ke `angka[i]` jika `j < i` dan `angka[j] < angka[i]`. Graf yang terbentuk adalah **DAG**, sehingga LIS sama dengan **longest path** pada DAG tersebut.
+
+- Array `panjang[i]` menyimpan panjang path terpanjang yang berakhir di node `i`.
+- Array `asal[i]` menyimpan node sebelumnya, dipakai untuk menelusuri balik isi subsequence.
+- Kompleksitas waktu: O(n²).
+
+### Visualisasi Graf (data contoh)
+
+![Graf DAG LIS](graf_lis.png)
+
+Jalur berwarna merah adalah longest path, yaitu `10 -> 22 -> 33 -> 50 -> 60 -> 80`.
+
+## Persyaratan
+
+- Compiler C++ (`g++`)
+- Visual Studio Code atau terminal
+- Tidak memerlukan library tambahan
+
+## Menu Program
+
+| Menu | Fungsi |
+|---|---|
+| 1 | Input angka sendiri (jumlah angka, lalu angkanya satu per satu) |
+| 2 | Memuat data contoh `10 22 9 33 21 50 41 60 80` |
+| 3 | Mencari LIS dari data yang sedang dimuat |
+| 0 | Keluar dari program |
+
+Menu 1 atau 2 harus dipilih terlebih dahulu sebelum menu 3.
+
+## Contoh Output
+
+Pilih menu `2`, lalu menu `3`:
+
+```
+Data contoh dimuat: 10 22 9 33 21 50 41 60 80
+
+Panjang LIS = 6
+Subsequence : 10 -> 22 -> 33 -> 50 -> 60 -> 80
+```
+
+Contoh input sendiri (menu `1`, jumlah `7`, angka `0 8 4 12 2 10 6`), lalu menu `3`:
+
+```
+Panjang LIS = 3
+Subsequence : 0 -> 8 -> 12
+```
+
+Jika terdapat beberapa LIS dengan panjang yang sama, program menampilkan salah satunya.
+
+## Validasi Input
+
+| Kondisi | Pesan |
+|---|---|
+| Menu diisi huruf | `Input harus angka!` |
+| Menu di luar pilihan | `Menu tidak ada!` |
+| Jumlah angka bukan 1 sampai 100 | `Jumlah tidak valid!` |
+| Angka yang dimasukkan bukan angka | `Input salah, ulangi dari menu!` |
+| Menu 3 dipilih sebelum data diisi | `Data masih kosong, isi dulu!` |
+
+## Pengujian
+
+| No. | Data | Panjang LIS |
+|---|---|---|
+| 1 | `10 22 9 33 21 50 41 60 80` | 6 |
+| 2 | `5 4 3 2 1` | 1 |
+| 3 | `1 2 3 4 5` | 5 |
+| 4 | `3 3 3 3 3 3` | 1 |
+| 5 | `0 8 4 12 2 10 6` | 3 |
+
+## Cara Menjalankan
+
+Program harus **dikompilasi terlebih dahulu** menjadi file executable sebelum bisa dijalankan.
+
+1. Pastikan `g++` sudah terpasang. Cek dengan perintah:
+
+```
+g++ --version
+```
+
+   Jika belum ada, di Windows pasang MSYS2 (toolchain UCRT64) lalu tambahkan `C:\msys64\ucrt64\bin` ke PATH.
+
+2. Buka folder project di Visual Studio Code, lalu buka terminal.
+3. Kompilasi program:
+
+```
+g++ Tugas_Praktikum1.cpp -o lis
+```
+
+4. Jalankan program:
+
+```
+.\lis.exe
+```
+
+Di Linux atau macOS, jalankan dengan `./lis`.
+
+Jika terminal PowerShell gagal membuat file `.exe`, kompilasi dan jalankan lewat terminal **MSYS2 UCRT64**:
+
+```
+cd /c/Teori_Graf
+g++ Tugas_Praktikum1.cpp -o lis
+./lis.exe
+```
+
+Setiap kali kode `.cpp` diubah, kompilasi ulang terlebih dahulu sebelum menjalankan program.
+
+---
 
 # B. The Knight's Tour
 
